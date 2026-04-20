@@ -11,7 +11,21 @@ module Api
         end
       end
 
+      def update
+        if employee.nil?
+            render json: { error: "Employee not found" }, status: :not_found
+        elsif employee.update(employee_params)
+            render json: employee, status: :ok
+        else
+            render json: { errors: employee.errors.full_messages }, status: :unprocessable_content
+        end
+      end
+
       private
+
+      def employee
+        employee = Employee.find_by(id: params[:id])
+      end  
 
       def employee_params
         params.require(:employee).permit(
