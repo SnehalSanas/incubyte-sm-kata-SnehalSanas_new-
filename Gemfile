@@ -6,4 +6,5 @@ gem "puma", ">= 5.0"
 
 group :development, :test do
   gem "rspec-rails"
+   gem 'factory_bot_rails'
 end

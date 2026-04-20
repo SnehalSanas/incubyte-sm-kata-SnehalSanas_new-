@@ -21,6 +21,19 @@ module Api
         end
       end
 
+      def index
+        posts = Employee.all
+        render json: posts, status: :ok
+      end
+
+      def show
+        if employee
+          render json: employee, status: :ok
+        else
+          render json: { error: "Employee not found" }, status: :not_found
+        end
+      end
+
       private
 
       def employee
