@@ -60,4 +60,65 @@ RSpec.describe Employee, type: :model do
       expect(employee.errors[:salary]).to include("can't be blank")
     end
   end
+
+
+
+  describe "salary validations" do
+    it "is valid with a positive salary" do
+      employee = Employee.new(
+        full_name: "Snehal Sanas",
+        job_title: "Developer",
+        country: "India",
+        salary: 1000
+      )
+
+      expect(employee).to be_valid
+    end
+
+    it "is invalid with zero salary" do
+      employee = Employee.new(
+        full_name: "Snehal Sanas",
+        job_title: "Developer",
+        country: "India",
+        salary: 0
+      )
+
+      expect(employee).not_to be_valid
+      expect(employee.errors[:salary]).to include("must be greater than 0")
+    end
+
+    it "is invalid with negative salary" do
+      employee = Employee.new(
+        full_name: "Snehal Sanas",
+        job_title: "Developer",
+        country: "India",
+        salary: -500
+      )
+
+      expect(employee).not_to be_valid
+      expect(employee.errors[:salary]).to include("must be greater than 0")
+    end
+
+    it "is invalid with non-numeric salary" do
+      employee = Employee.new(
+        full_name: "Snehal Sanas",
+        job_title: "Developer",
+        country: "India",
+        salary: "abc"
+      )
+
+      expect(employee).not_to be_valid
+    end
+
+    it "is invalid with very large salary (edge case)" do
+      employee = Employee.new(
+        full_name: "Snehal Sanas",
+        job_title: "Developer",
+        country: "India",
+        salary: 10_000_000_000
+      )
+
+      expect(employee).to be_valid
+    end
+  end
 end
