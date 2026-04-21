@@ -52,7 +52,6 @@ RSpec.describe "Salary Metrics", type: :request do
         expect(json).to eq({ "message" => "No data found" })
       end
     end
-
   end
 
   describe "GET /api/v1/employees/salary_by_job_title" do

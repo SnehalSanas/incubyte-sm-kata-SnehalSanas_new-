@@ -16,7 +16,7 @@ class Employee < ApplicationRecord
       "us" => "United States"
     }.freeze
 
-   before_validation :normalize_fields  
+   before_validation :normalize_fields
 
   def self.normalize_country(value)
     return if value.blank?
@@ -29,12 +29,11 @@ class Employee < ApplicationRecord
     value&.strip&.squish&.downcase
   end
 
-  
+
   private
 
   def normalize_fields
     self.country   = self.class.normalize_country(country)
     self.job_title = self.class.normalize_job_title(job_title)
   end
-
 end
