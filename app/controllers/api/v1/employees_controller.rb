@@ -1,7 +1,7 @@
 module Api
   module V1
     class EmployeesController < ApplicationController
-      before_action :set_employee, only: %i[show update destroy]
+      before_action :set_employee, only: %i[show update destroy salary_calculation]
 
 
       def index
@@ -16,7 +16,6 @@ module Api
 
       def create
         employee = Employee.new(employee_params)
-
         if employee.save
           render json: employee, status: :created
         else
@@ -48,6 +47,12 @@ module Api
 
       def salary_by_job_title
         result = SalaryMetricsService.by_job_title(params[:job_title])
+        render json: result, status: :ok
+      end
+
+      def salary_calculation
+        return render json: { error: "Employee not found" }, status: :not_found unless @employee
+        result = SalaryCalculationService.call(@employee)
         render json: result, status: :ok
       end
 

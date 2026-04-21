@@ -15,6 +15,9 @@ Rails.application.routes.draw do
         get :salary_by_country
         get :salary_by_job_title
       end
+      member do
+        get :salary_calculation
+      end
     end
   end
 end
