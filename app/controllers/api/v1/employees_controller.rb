@@ -3,17 +3,17 @@ module Api
     class EmployeesController < ApplicationController
       before_action :set_employee, only: %i[show update destroy]
 
-      
+
       def index
         render json: Employee.active, status: :ok
       end
 
-    
+
       def show
         render json: @employee, status: :ok
       end
 
-     
+
       def create
         employee = Employee.new(employee_params)
 
@@ -21,17 +21,17 @@ module Api
           render json: employee, status: :created
         else
           render json: { errors: employee.errors.full_messages },
-                 status: :unprocessable_entity
+                 status: :unprocessable_content
         end
       end
 
-  
+
       def update
         if @employee.update(employee_params)
           render json: @employee, status: :ok
         else
           render json: { errors: @employee.errors.full_messages },
-                 status: :unprocessable_entity
+                 status: :unprocessable_content
         end
       end
 

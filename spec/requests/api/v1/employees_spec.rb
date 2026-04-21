@@ -1,7 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe "Api::V1::Employees", type: :request do
-
   # ----------------------------
   # CREATE
   # ----------------------------
@@ -138,5 +137,4 @@ RSpec.describe "Api::V1::Employees", type: :request do
        expect(Employee.unscoped.find(employee.id).deleted_at).not_to be_nil
     end
   end
-
 end
