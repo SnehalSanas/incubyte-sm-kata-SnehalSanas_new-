@@ -5,4 +5,8 @@ class Employee < ApplicationRecord
             numericality: {
               greater_than: 0
             }
+           
+    scope :active, -> { where(deleted_at: nil) }
+
+        
 end

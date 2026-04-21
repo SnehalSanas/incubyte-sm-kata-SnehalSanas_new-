@@ -127,4 +127,16 @@ RSpec.describe "Api::V1::Employees", type: :request do
     end
   end
 
+
+  describe "DELETE /employees/:id" do
+    let!(:employee) { FactoryBot.create(:employee) }
+
+    it "soft deletes the employee" do
+      delete "/api/v1/employees/#{employee.id}"
+       expect(response).to have_http_status(:no_content)
+       expect(Employee.active.find_by(id: employee.id)).to be_nil
+       expect(Employee.unscoped.find(employee.id).deleted_at).not_to be_nil
+    end
+  end
+
 end

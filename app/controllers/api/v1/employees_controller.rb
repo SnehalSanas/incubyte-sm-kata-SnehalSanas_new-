@@ -1,44 +1,53 @@
 module Api
   module V1
     class EmployeesController < ApplicationController
+      before_action :set_employee, only: %i[show update destroy]
+
+      
+      def index
+        render json: Employee.active, status: :ok
+      end
+
+    
+      def show
+        render json: @employee, status: :ok
+      end
+
+     
       def create
         employee = Employee.new(employee_params)
 
         if employee.save
           render json: employee, status: :created
         else
-          render json: { errors: employee.errors.full_messages }, status: :unprocessable_content
+          render json: { errors: employee.errors.full_messages },
+                 status: :unprocessable_entity
         end
       end
 
+  
       def update
-        if employee.nil?
-            render json: { error: "Employee not found" }, status: :not_found
-        elsif employee.update(employee_params)
-            render json: employee, status: :ok
+        if @employee.update(employee_params)
+          render json: @employee, status: :ok
         else
-            render json: { errors: employee.errors.full_messages }, status: :unprocessable_content
+          render json: { errors: @employee.errors.full_messages },
+                 status: :unprocessable_entity
         end
       end
 
-      def index
-        posts = Employee.all
-        render json: posts, status: :ok
-      end
-
-      def show
-        if employee
-          render json: employee, status: :ok
-        else
-          render json: { error: "Employee not found" }, status: :not_found
-        end
+      # DELETE /employees/:id (soft delete)
+      def destroy
+        @employee.update(deleted_at: Time.current)
+        head :no_content
       end
 
       private
 
-      def employee
-        employee = Employee.find_by(id: params[:id])
-      end  
+      def set_employee
+        @employee = Employee.active.find(params[:id])
+      rescue ActiveRecord::RecordNotFound
+        render json: { error: "Employee not found" }, status: :not_found
+      end
 
       def employee_params
         params.require(:employee).permit(
