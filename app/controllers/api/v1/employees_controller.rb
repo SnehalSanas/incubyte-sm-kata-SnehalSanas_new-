@@ -41,6 +41,16 @@ module Api
         head :no_content
       end
 
+      def salary_by_country
+        result = SalaryMetricsService.by_country(params[:country])
+        render json: result, status: :ok
+      end
+
+      def salary_by_job_title
+        result = SalaryMetricsService.by_job_title(params[:job_title])
+        render json: result, status: :ok
+      end
+
       private
 
       def set_employee

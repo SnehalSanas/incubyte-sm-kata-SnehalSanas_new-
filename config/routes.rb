@@ -10,7 +10,12 @@ Rails.application.routes.draw do
 
   namespace :api do
   namespace :v1 do
-    resources :employees
+    resources :employees do
+      collection do
+        get :salary_by_country
+        get :salary_by_job_title
+      end
+    end
   end
 end
 end
