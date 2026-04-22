@@ -23,7 +23,7 @@ jobs:
 
       - name: Setup database
         run: |
-          bin/rails db:prepare
+          bin/rails db:drop db:create db:migrate
 
       - name: Run tests
         run: bundle exec rspec

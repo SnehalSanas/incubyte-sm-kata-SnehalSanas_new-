@@ -1,4 +1,5 @@
 # db/seeds.rb
+return if Rails.env.test?
 
 puts "Seeding employees..."
 

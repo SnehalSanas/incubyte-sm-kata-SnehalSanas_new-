@@ -1,117 +1,154 @@
-**Salary KATA**
+INCUBYTE SALARY MANAGEMENT KATA
+===============================
 
-Prerequisite
-Git (https://www.atlassian.com/git/tutorials/install-git)
-Developed using **GitHub Codespaces**.
+OVERVIEW
+--------
+This project is a Ruby on Rails API-only application built as part of the Incubyte engineering assessment.
 
-**Tech Stack**
-- Language: Ruby (3.*)
-- Framework: Ruby on Rails (API mode) (rails 7.*)
-- Database: SQLite
-- Testing: RSpec (TDD approach)
-- CI: GitHub Actions
-- Development Environment: GitHub Codespaces
+It implements:
+- Employee management (CRUD)
+- Salary calculation with country-based deductions
+- Salary metrics (aggregation APIs)
 
+The project strictly follows Test-Driven Development (TDD) and demonstrates production-ready engineering practices.
 
-**Steps to Follow**
+------------------------------------------------------------
 
--install GEM
+TECH STACK
+----------
+Language: Ruby 3.x
+Framework: Ruby on Rails 7 (API mode)
+Database: SQLite
+Testing: RSpec (TDD approach)
+CI/CD: GitHub Actions
+Code Quality: RuboCop, Brakeman, Bundler Audit
+
+------------------------------------------------------------
+
+ARCHITECTURE
+------------
+- Controllers → API layer (request/response handling)
+- Services → Business logic (salary calculations, metrics)
+- Models → Data layer (ActiveRecord)
+- Specs → TDD-driven test coverage
+
+------------------------------------------------------------
+
+SETUP INSTRUCTIONS
+------------------
 bundle install
--Create and migrate database:
 rails db:setup
--OR if already exists:
 rails db:migrate
--Run rails
-rails s -b 0.0.0.0
--Seed data
-bundle exec rails db:seed
+rails server -b 0.0.0.0
 
+------------------------------------------------------------
 
-**Testing Strategy (TDD)**
-
-The project strictly follows Test-Driven Development (TDD):
-
-Run
-
+RUN TESTS (TDD)
+--------------
 bundle exec rspec
 
-**AI Usage **
 
-Where AI was used:
+------------------------------------------------------------
 
-Generating initial Rails API structure
+CI PIPELINE
+-----------
+Runs on every push:
 
-Writing RSpec test cases (CRUD, salary logic, metrics)
+- RSpec tests
+- RuboCop
+- Brakeman
+- Bundler Audit
 
-Designing salary deduction rules implementation
-
-Drafting README structure
-
-Generating sample cURL commands
-
-
-**CI**
-
-All quality, security, and test checks are enforced via CI and must pass before merging.
+Commands:
 bundle exec rubocop
 bundle exec brakeman --no-pager
 bundle exec bundler-audit
 bundle exec rspec
 
-**curl**
+------------------------------------------------------------
 
-**1. Employee CRUD**
-    
-    1.1 Create employee
-    
-    
-    curl -X POST http://localhost:3000/api/v1/employees \
-    -H "Content-Type: application/json" \
-    -d '{
-        "employee": {
-        "full_name": "Snehal Sanas",
-        "job_title": "Developer",
-        "country": "India",
-        "salary": 1000
-        }
-    }'
+API ENDPOINTS
+-------------
 
-   1.2 Update Employee
-   
-    
-    curl -X PUT http://localhost:3000/api/v1/employees/1 \
-    -H "Content-Type: application/json" \
-    -d '{
-    "employee": {
+EMPLOYEE CRUD
+
+Create Employee:
+curl -X POST http://localhost:3000/api/v1/employees \
+-H "Content-Type: application/json" \
+-d '{
+  "employee": {
+    "full_name": "John Doe",
+    "job_title": "Engineer",
+    "country": "India",
+    "salary": 1000
+  }
+}'
+
+Update Employee:
+curl -X PUT http://localhost:3000/api/v1/employees/1 \
+-H "Content-Type: application/json" \
+-d '{
+  "employee": {
     "full_name": "Updated Name"
-    }
-    }'
+  }
+}'
 
-    1.3 INDEX
-    
-    curl http://localhost:3000/api/v1/employees
-    
-    1.4 SHOW
-   
-    curl http://localhost:3000/api/v1/employees/1
-    
-    1.5 delete
+Get All:
+curl http://localhost:3000/api/v1/employees
 
-    curl -X DELETE http://localhost:3000/api/v1/employees/1
+Get By ID:
+curl http://localhost:3000/api/v1/employees/1
 
+Delete:
+curl -X DELETE http://localhost:3000/api/v1/employees/1
 
+------------------------------------------------------------
 
-**2. Salary calculation**
-   
-    curl -X GET "http://localhost:3000/api/v1/employees/1/salary_calculation"  
+SALARY CALCULATION
+------------------
+Rules:
+- India → 10% TDS
+- United States → 12% TDS
+- Others → 0%
 
+curl -X GET http://localhost:3000/api/v1/employees/1/salary_calculation
 
-**4. Salary Metrics Endpoint**
+------------------------------------------------------------
 
-    3.1 salary_by_country
-   
-        curl "http://localhost:3000/api/v1/employees/salary_by_country?country=United%20States"
+SALARY METRICS
+--------------
 
-    3.2 salary_by_job_title
-   
-        curl "http://localhost:3000/api/v1/employees/salary_by_job_title?job_title=engineer"
+By Country:
+curl "http://localhost:3000/api/v1/employees/salary_by_country?country=India"
+
+By Job Title:
+curl "http://localhost:3000/api/v1/employees/salary_by_job_title?job_title=Engineer"
+
+------------------------------------------------------------
+
+Covers:
+- CRUD operations
+- Salary logic
+- Metrics endpoints
+- Edge cases
+
+------------------------------------------------------------
+
+AI USAGE
+--------
+AI was used for:
+- Rails API scaffolding
+- RSpec test generation
+- Salary logic design
+- README drafting
+- cURL examples
+
+All outputs were manually reviewed and validated.
+
+------------------------------------------------------------
+
+NOTES FOR REVIEWERS
+-------------------
+- Fully TDD-driven development
+- CI ensures quality and security checks
+- Clean separation of concerns (controllers/services/models)
